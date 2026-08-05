@@ -1,0 +1,8 @@
+{
+  "name": "kaamil-portfolio",
+  "version": "1.0.0",
+  "description": "Premium Minimalist AI Developer Portfolio",
+  "dependencies": {
+    "@vercel/kv": "^3.0.0"
+  }
+}

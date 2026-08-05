@@ -81,23 +81,26 @@
                 </div>
 
                 <!-- Contact Form Section -->
-                <form class="contact-form">
+                <!-- Contact Form Section -->
+                <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
                     <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Mesaj Gönderin</h3>
+                    
+                    <div id="form-status" style="display:none; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; text-align: center;"></div>
+
                     <div class="input-group">
                         <label for="name">İsim Soyisim</label>
-                        <input type="text" id="name" required placeholder="Adınız">
+                        <input type="text" id="name" name="name" required placeholder="Adınız">
                     </div>
                     <div class="input-group">
                         <label for="email">E-posta Adresi</label>
-                        <input type="email" id="email" required placeholder="ornek@mail.com">
+                        <input type="email" id="email" name="email" required placeholder="ornek@mail.com">
                     </div>
                     <div class="input-group">
                         <label for="message">Proje Detayları</label>
-                        <textarea id="message" rows="4" required placeholder="Nasıl yardımcı olabilirim?"></textarea>
+                        <textarea id="message" name="message" rows="4" required placeholder="Nasıl yardımcı olabilirim?"></textarea>
                     </div>
-                    <button type="submit" class="btn primary-btn w-100" style="margin-top: 0.5rem;">Gönder</button>
+                    <button type="submit" id="submitBtn" class="btn primary-btn w-100" style="margin-top: 0.5rem;">Gönder</button>
                 </form>
-
             </div>
         </section>
     </main>
@@ -116,5 +119,52 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        async function submitForm(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const statusDiv = document.getElementById('form-status');
+            const form = document.getElementById('contactForm');
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...';
+            statusDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    statusDiv.style.display = 'block';
+                    statusDiv.style.backgroundColor = 'rgba(0, 255, 0, 0.1)';
+                    statusDiv.style.color = '#00ff00';
+                    statusDiv.style.border = '1px solid #00ff00';
+                    statusDiv.innerText = 'Mesajınız başarıyla iletildi!';
+                    form.reset();
+                } else {
+                    throw new Error(data.error || 'Bir hata oluştu.');
+                }
+            } catch (error) {
+                statusDiv.style.display = 'block';
+                statusDiv.style.backgroundColor = 'rgba(255, 0, 0, 0.1)';
+                statusDiv.style.color = '#ff4444';
+                statusDiv.style.border = '1px solid #ff4444';
+                statusDiv.innerText = error.message || 'Mesaj gönderilemedi.';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Gönder';
+            }
+        }
+    </script>
 </body>
 </html>

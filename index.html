@@ -3,37 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Yazılım Geliştirici | Ana Sayfa</title>
+    <title>Kamil | Premium AI & Web</title>
     <meta name="description" content="AI Destekli Web Tasarımı, SaaS ve Otomasyon Hizmetleri">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Brand Icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="bg-canvas"></canvas>
     
     <!-- Sticky Social Icons -->
     <div class="sticky-socials">
-        <a href="mailto:kaamilsaglam@gmail.com" class="social-icon email" aria-label="E-posta">
-            <i class="fa-regular fa-envelope" style="font-size: 1.5rem;"></i>
+        <a href="mailto:kaamilsaglam@gmail.com" class="social-icon" aria-label="E-posta">
+            <i class="fa-regular fa-envelope"></i>
         </a>
-        <a href="https://instagram.com/kaamilsaglam" target="_blank" class="social-icon instagram" aria-label="Instagram">
-            <i class="fa-brands fa-instagram" style="font-size: 1.5rem;"></i>
+        <a href="https://instagram.com/kaamilsaglam" target="_blank" class="social-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://wa.me/905431629379" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
-            <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
+        <a href="https://wa.me/905431629379" target="_blank" class="social-icon" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
 
-    <nav class="navbar glass-effect">
+    <nav class="navbar">
         <div class="logo">
-            <a href="index.html" style="text-decoration: none;">
-                <span class="ai-text">Kamil</span>
-            </a>
+            <a href="index.html">Kamil</a>
         </div>
         <ul class="nav-links">
             <li><a href="index.html" class="active">Ana Sayfa</a></li>
@@ -41,52 +35,49 @@
             <li><a href="projeler.html">Projeler</a></li>
             <li><a href="iletisim.html">İletişim</a></li>
         </ul>
+        <button class="menu-btn" aria-label="Menü">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </nav>
 
     <main>
         <!-- Hero Section -->
-        <section id="hero" class="hero-section">
+        <section class="hero-section">
             <div class="hero-content">
-                <div class="profile-glow-container">
-                    <img src="profile.png" alt="Profil Fotoğrafı" class="profile-img">
-                    <div class="glow-ring"></div>
-                    <div class="glow-ring-2"></div>
+                <div class="profile-container">
+                    <img src="profile.png" alt="Hacı Kamil Sağlam">
                 </div>
                 <div class="hero-text">
-                    <p class="greeting">Merhaba, ben Hacı Kamil Sağlam</p>
                     <h1 class="title">
-                        <span id="typewriter"></span><span class="cursor">|</span>
+                        <span id="typewriter" class="text-gradient"></span><span class="cursor" style="color:var(--text-secondary)">|</span>
                     </h1>
-                    <p class="subtitle">Geleceği şekillendiren AI destekli web uygulamaları, SaaS çözümleri ve iş süreçlerinizi hızlandıran otomasyon hizmetleri sunuyorum.</p>
+                    <p class="subtitle">İşletmenizi bir adım öteye taşıyacak premium web platformları, veriye dayalı SaaS çözümleri ve akıllı otomasyon mimarileri tasarlıyorum.</p>
                     <div class="cta-buttons">
-                        <a href="projeler.html" class="btn primary-btn glow-btn">Projeleri İncele</a>
-                        <a href="iletisim.html" class="btn secondary-btn glass-btn">İletişime Geç</a>
+                        <a href="projeler.html" class="btn primary-btn">Projeleri İncele</a>
+                        <a href="iletisim.html" class="btn secondary-btn">İletişime Geç</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Why AI Software Section -->
-        <section id="why-ai" class="why-ai-section">
-            <h2 class="section-title">Neden <span class="ai-text">AI Destekli</span> Yazılım?</h2>
-            <div class="why-ai-grid">
-                <div class="why-card glass-effect">
-                    <div class="card-glow"></div>
-                    <i data-lucide="rocket" class="icon ai-icon"></i>
+        <section>
+            <h2 class="section-title">Neden <span class="text-gradient">AI Destekli</span> Yazılım?</h2>
+            <div class="grid-container">
+                <div class="premium-card">
+                    <i class="fa-solid fa-bolt icon"></i>
                     <h3>Hız ve Verimlilik</h3>
-                    <p>Yapay zeka entegrasyonları sayesinde standart iş süreçlerini otomatikleştirerek zamandan tasarruf edin.</p>
+                    <p>Karmaşık ve tekrarlayan süreçleri akıllı algoritmalarla otomatikleştirerek zamandan maksimum tasarruf sağlayın.</p>
                 </div>
-                <div class="why-card glass-effect">
-                    <div class="card-glow"></div>
-                    <i data-lucide="trending-up" class="icon ai-icon"></i>
-                    <h3>Sıfır Hata, Yüksek Analiz</h3>
-                    <p>Büyük veriyi gerçek zamanlı analiz ederek insan hatalarını minimize eden akıllı SaaS araçları.</p>
+                <div class="premium-card">
+                    <i class="fa-solid fa-chart-line icon"></i>
+                    <h3>Veriye Dayalı Analiz</h3>
+                    <p>Büyük veri yığınlarını gerçek zamanlı işleyen SaaS araçları ile sıfır hata ve kusursuz öngörü yeteneği kazanın.</p>
                 </div>
-                <div class="why-card glass-effect">
-                    <div class="card-glow"></div>
-                    <i data-lucide="users" class="icon ai-icon"></i>
-                    <h3>Kişiselleştirilmiş Deneyim</h3>
-                    <p>Kullanıcı davranışlarını öğrenen ve onlara özel dinamik deneyim sunan modern web siteleri.</p>
+                <div class="premium-card">
+                    <i class="fa-solid fa-user-astronaut icon"></i>
+                    <h3>Dinamik Deneyim</h3>
+                    <p>Kullanıcı davranışlarına anlık uyum sağlayan, modern ve pürüzsüz arayüzlere sahip premium platformlar oluşturun.</p>
                 </div>
             </div>
         </section>
@@ -95,20 +86,17 @@
     <footer>
         <div class="footer-content">
             <div class="logo">
-                <span class="ai-text">Kamil</span>
+                <a href="index.html">Kamil</a>
             </div>
             <p>&copy; 2026 Tüm Hakları Saklıdır.</p>
-            <div class="social-links">
-                <a href="mailto:kaamilsaglam@gmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope" style="font-size: 1.2rem;"></i></a>
-                <a href="https://instagram.com/kaamilsaglam" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i></a>
-                <a href="https://wa.me/905431629379" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i></a>
+            <div class="footer-socials">
+                <a href="mailto:kaamilsaglam@gmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope"></i></a>
+                <a href="https://instagram.com/kaamilsaglam" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/905431629379" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
-    <script>
-      lucide.createIcons();
-    </script>
 </body>
 </html>

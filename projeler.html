@@ -3,33 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Yazılım Geliştirici | Projeler</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <title>Kamil | Projeler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <canvas id="particles-canvas"></canvas>
+    <canvas id="bg-canvas"></canvas>
     
     <!-- Sticky Social Icons -->
     <div class="sticky-socials">
-        <a href="mailto:kaamilsaglam@gmail.com" class="social-icon email" aria-label="E-posta">
-            <i class="fa-regular fa-envelope" style="font-size: 1.5rem;"></i>
+        <a href="mailto:kaamilsaglam@gmail.com" class="social-icon" aria-label="E-posta">
+            <i class="fa-regular fa-envelope"></i>
         </a>
-        <a href="https://instagram.com/kaamilsaglam" target="_blank" class="social-icon instagram" aria-label="Instagram">
-            <i class="fa-brands fa-instagram" style="font-size: 1.5rem;"></i>
+        <a href="https://instagram.com/kaamilsaglam" target="_blank" class="social-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://wa.me/905431629379" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
-            <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
+        <a href="https://wa.me/905431629379" target="_blank" class="social-icon" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
 
-    <nav class="navbar glass-effect">
+    <nav class="navbar">
         <div class="logo">
-            <a href="index.html" style="text-decoration: none;">
-                <span class="ai-text">Kamil</span>
-            </a>
+            <a href="index.html">Kamil</a>
         </div>
         <ul class="nav-links">
             <li><a href="index.html">Ana Sayfa</a></li>
@@ -37,62 +34,65 @@
             <li><a href="projeler.html" class="active">Projeler</a></li>
             <li><a href="iletisim.html">İletişim</a></li>
         </ul>
+        <button class="menu-btn" aria-label="Menü">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </nav>
 
     <main>
-        <section class="page-header">
-            <h1>Öne Çıkan <span class="ai-text">Projeler</span></h1>
-            <p>Geliştirdiğim SaaS araçları, yapay zeka destekli web platformları ve otomasyon senaryolarını inceleyin.</p>
+        <section class="page-header" style="padding-bottom: 2rem;">
+            <h1>Öne Çıkan <span class="text-gradient">Projeler</span></h1>
+            <p>Büyük ölçekli veri analizi, SaaS platformları ve yüksek performanslı otomasyon mimarilerini inceleyin.</p>
         </section>
 
         <!-- Projects Grid -->
-        <section id="projects" style="padding-top: 0;">
-            <div class="projects-grid">
+        <section style="padding-top: 0;">
+            <div class="grid-container">
                 <!-- Project 1 -->
-                <article class="project-card glass-effect">
-                    <div class="card-image-placeholder">
-                        <i data-lucide="bot" class="placeholder-icon"></i>
+                <article class="premium-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fa-solid fa-robot" style="font-size: 2.5rem;"></i>
                     </div>
-                    <div class="card-content">
+                    <div class="project-content">
                         <div class="tags">
-                            <span class="tag">AI</span>
+                            <span class="tag">AI Engine</span>
                             <span class="tag">Otomasyon</span>
                         </div>
-                        <h3>Akıllı Müşteri Hizmetleri Botu</h3>
-                        <p>Kullanıcı niyetini anlayan ve doğal dilde yanıt veren yapay zeka destekli asistan ve otomasyon süreci.</p>
-                        <a href="#" class="read-more">İncele <i data-lucide="arrow-right"></i></a>
+                        <h3>Otonom Asistan Mimarisi</h3>
+                        <p>Doğal dil işleme (NLP) yetenekleriyle donatılmış, müşteri niyetini saniyeler içinde çözen akıllı asistan altyapısı.</p>
+                        <a href="#" class="read-more">Detayları Gör <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i></a>
                     </div>
                 </article>
 
                 <!-- Project 2 -->
-                <article class="project-card glass-effect">
-                    <div class="card-image-placeholder">
-                        <i data-lucide="layout-dashboard" class="placeholder-icon"></i>
+                <article class="premium-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fa-solid fa-chart-pie" style="font-size: 2.5rem;"></i>
                     </div>
-                    <div class="card-content">
+                    <div class="project-content">
                         <div class="tags">
-                            <span class="tag">SaaS</span>
-                            <span class="tag">Web Dev</span>
+                            <span class="tag">SaaS Platform</span>
+                            <span class="tag">Big Data</span>
                         </div>
-                        <h3>AI Destekli Analitik Dashboard SaaS</h3>
-                        <p>İşletmeler için büyük veriyi gerçek zamanlı görselleştiren ve yapay zeka ile anomali tespiti yapan yönetici paneli aracı.</p>
-                        <a href="#" class="read-more">İncele <i data-lucide="arrow-right"></i></a>
+                        <h3>Büyük Veri Yönetim Paneli</h3>
+                        <p>Milyonlarca satır veriyi sıfır gecikmeyle (real-time) işleyip görselleştiren, kurumsal ölçekli bir SaaS çözümü.</p>
+                        <a href="#" class="read-more">Detayları Gör <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i></a>
                     </div>
                 </article>
 
                 <!-- Project 3 -->
-                <article class="project-card glass-effect">
-                    <div class="card-image-placeholder">
-                        <i data-lucide="activity" class="placeholder-icon"></i>
+                <article class="premium-card project-card">
+                    <div class="project-img-placeholder">
+                        <i class="fa-solid fa-layer-group" style="font-size: 2.5rem;"></i>
                     </div>
-                    <div class="card-content">
+                    <div class="project-content">
                         <div class="tags">
-                            <span class="tag">Yapay Zeka</span>
-                            <span class="tag">Uygulama</span>
+                            <span class="tag">Web Architecture</span>
+                            <span class="tag">SEO</span>
                         </div>
-                        <h3>İçerik Üretim Otomasyonu</h3>
-                        <p>Sosyal medya ve bloglar için otomatik olarak SEO uyumlu içerik oluşturan ve zamanlayan sistem.</p>
-                        <a href="#" class="read-more">İncele <i data-lucide="arrow-right"></i></a>
+                        <h3>İçerik Otomasyon Sistemi</h3>
+                        <p>Pazar trendlerini analiz ederek otonom bir şekilde SEO uyumlu içerik oluşturan ve yayınlayan akıllı altyapı.</p>
+                        <a href="#" class="read-more">Detayları Gör <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i></a>
                     </div>
                 </article>
             </div>
@@ -102,20 +102,17 @@
     <footer>
         <div class="footer-content">
             <div class="logo">
-                <span class="ai-text">Kamil</span>
+                <a href="index.html">Kamil</a>
             </div>
             <p>&copy; 2026 Tüm Hakları Saklıdır.</p>
-            <div class="social-links">
-                <a href="mailto:kaamilsaglam@gmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope" style="font-size: 1.2rem;"></i></a>
-                <a href="https://instagram.com/kaamilsaglam" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i></a>
-                <a href="https://wa.me/905431629379" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i></a>
+            <div class="footer-socials">
+                <a href="mailto:kaamilsaglam@gmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope"></i></a>
+                <a href="https://instagram.com/kaamilsaglam" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/905431629379" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
-    <script>
-      lucide.createIcons();
-    </script>
 </body>
 </html>

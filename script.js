@@ -1,3 +1,32 @@
+// Mobile Hamburger Menu Logic
+document.addEventListener("DOMContentLoaded", () => {
+    const menuBtn = document.querySelector('.menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    if(menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Toggle icon between menu and X
+            const icon = menuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+
+    // Typewriter
+    if (document.getElementById("typewriter")) {
+        setTimeout(type, 1000); // Initial delay
+    }
+    
+    // Initialize subtle background
+    initBackground();
+});
+
 // Typewriter Effect
 const textArray = [
     "AI Destekli Web Tasarımı",
@@ -6,52 +35,42 @@ const textArray = [
     "Otomasyon Hizmetleri"
 ];
 
-const typewriterElement = document.getElementById("typewriter");
 let textIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
 let typeSpeed = 100;
 
 function type() {
-    if (!typewriterElement) return; // Prevent errors on pages without typewriter
+    const typewriterElement = document.getElementById("typewriter");
+    if (!typewriterElement) return;
 
     const currentText = textArray[textIndex];
     
     if (isDeleting) {
         typewriterElement.textContent = currentText.substring(0, charIndex - 1);
         charIndex--;
-        typeSpeed = 50; // Faster when deleting
+        typeSpeed = 50; 
     } else {
         typewriterElement.textContent = currentText.substring(0, charIndex + 1);
         charIndex++;
-        typeSpeed = 100; // Normal speed typing
+        typeSpeed = 100;
     }
 
     if (!isDeleting && charIndex === currentText.length) {
-        // Pause at the end of the text
         typeSpeed = 2000;
         isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
-        // Move to the next word
         isDeleting = false;
         textIndex = (textIndex + 1) % textArray.length;
-        typeSpeed = 500; // Pause before typing new text
+        typeSpeed = 500;
     }
 
     setTimeout(type, typeSpeed);
 }
 
-// Start Typewriter
-document.addEventListener("DOMContentLoaded", () => {
-    if (document.getElementById("typewriter")) {
-        setTimeout(type, 1000); // Initial delay
-    }
-    initParticles();
-});
-
-// Particles Background Animation
-function initParticles() {
-    const canvas = document.getElementById('particles-canvas');
+// Subtle Background Canvas (Minimalist Spotlight/Grid vibe)
+function initBackground() {
+    const canvas = document.getElementById('bg-canvas');
     if (!canvas) return;
     
     const ctx = canvas.getContext('2d');
@@ -59,31 +78,27 @@ function initParticles() {
     canvas.height = window.innerHeight;
 
     let particlesArray = [];
-    const numberOfParticles = 80;
+    const numberOfParticles = window.innerWidth < 768 ? 20 : 40; // Less on mobile
 
     class Particle {
         constructor() {
             this.x = Math.random() * canvas.width;
             this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 1;
-            this.speedX = (Math.random() * 1) - 0.5;
-            this.speedY = (Math.random() * 1) - 0.5;
-            // Mixed colors (Cyan & Purple variants)
-            const colors = ['rgba(0, 240, 255, 0.7)', 'rgba(157, 0, 255, 0.7)', 'rgba(255, 255, 255, 0.3)'];
-            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.size = Math.random() * 1.5 + 0.5;
+            this.speedX = (Math.random() * 0.5) - 0.25;
+            this.speedY = (Math.random() * 0.5) - 0.25;
+            this.opacity = Math.random() * 0.5 + 0.1;
         }
 
         update() {
             this.x += this.speedX;
             this.y += this.speedY;
-
-            // Bounce off edges
             if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
             if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
         }
 
         draw() {
-            ctx.fillStyle = this.color;
+            ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
@@ -96,44 +111,27 @@ function initParticles() {
         }
     }
 
-    function connectParticles() {
-        // Draw lines between close particles for a network/neural vibe
-        let opacityValue = 1;
-        for (let a = 0; a < particlesArray.length; a++) {
-            for (let b = a; b < particlesArray.length; b++) {
-                let dx = particlesArray[a].x - particlesArray[b].x;
-                let dy = particlesArray[a].y - particlesArray[b].y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < 150) {
-                    opacityValue = 1 - (distance / 150);
-                    ctx.strokeStyle = `rgba(0, 240, 255, ${opacityValue * 0.2})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-
     function animateParticles() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
+        // Subtle radial gradient background effect (Spotlight)
+        let gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, Math.max(canvas.width, canvas.height));
+        gradient.addColorStop(0, 'rgba(255, 255, 255, 0.02)');
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
         for (let i = 0; i < particlesArray.length; i++) {
             particlesArray[i].update();
             particlesArray[i].draw();
         }
         
-        connectParticles();
         requestAnimationFrame(animateParticles);
     }
 
     createParticles();
     animateParticles();
 
-    // Resize Event
     window.addEventListener('resize', () => {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;

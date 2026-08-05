@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Yazılım Geliştirici | Projeler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Sticky Social Icons -->
+    <div class="sticky-socials">
+        <a href="mailto:kaamilsaglam@gmail.com" class="social-icon email" aria-label="E-posta">
+            <i class="fa-regular fa-envelope" style="font-size: 1.5rem;"></i>
+        </a>
+        <a href="https://instagram.com/kaamilsaglam" target="_blank" class="social-icon instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" style="font-size: 1.5rem;"></i>
+        </a>
+        <a href="https://wa.me/905431629379" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
+        </a>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;">
+                <span class="ai-text">Kamil</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimda.html">Hakkımda</a></li>
+            <li><a href="projeler.html" class="active">Projeler</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Öne Çıkan <span class="ai-text">Projeler</span></h1>
+            <p>Geliştirdiğim SaaS araçları, yapay zeka destekli web platformları ve otomasyon senaryolarını inceleyin.</p>
+        </section>
+
+        <!-- Projects Grid -->
+        <section id="projects" style="padding-top: 0;">
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card glass-effect">
+                    <div class="card-image-placeholder">
+                        <i data-lucide="bot" class="placeholder-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="tags">
+                            <span class="tag">AI</span>
+                            <span class="tag">Otomasyon</span>
+                        </div>
+                        <h3>Akıllı Müşteri Hizmetleri Botu</h3>
+                        <p>Kullanıcı niyetini anlayan ve doğal dilde yanıt veren yapay zeka destekli asistan ve otomasyon süreci.</p>
+                        <a href="#" class="read-more">İncele <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card glass-effect">
+                    <div class="card-image-placeholder">
+                        <i data-lucide="layout-dashboard" class="placeholder-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="tags">
+                            <span class="tag">SaaS</span>
+                            <span class="tag">Web Dev</span>
+                        </div>
+                        <h3>AI Destekli Analitik Dashboard SaaS</h3>
+                        <p>İşletmeler için büyük veriyi gerçek zamanlı görselleştiren ve yapay zeka ile anomali tespiti yapan yönetici paneli aracı.</p>
+                        <a href="#" class="read-more">İncele <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card glass-effect">
+                    <div class="card-image-placeholder">
+                        <i data-lucide="activity" class="placeholder-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="tags">
+                            <span class="tag">Yapay Zeka</span>
+                            <span class="tag">Uygulama</span>
+                        </div>
+                        <h3>İçerik Üretim Otomasyonu</h3>
+                        <p>Sosyal medya ve bloglar için otomatik olarak SEO uyumlu içerik oluşturan ve zamanlayan sistem.</p>
+                        <a href="#" class="read-more">İncele <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <span class="ai-text">Kamil</span>
+            </div>
+            <p>&copy; 2026 Tüm Hakları Saklıdır.</p>
+            <div class="social-links">
+                <a href="mailto:kaamilsaglam@gmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope" style="font-size: 1.2rem;"></i></a>
+                <a href="https://instagram.com/kaamilsaglam" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i></a>
+                <a href="https://wa.me/905431629379" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

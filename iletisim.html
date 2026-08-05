@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Yazılım Geliştirici | İletişim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Sticky Social Icons -->
+    <div class="sticky-socials">
+        <a href="mailto:kaamilsaglam@gmail.com" class="social-icon email" aria-label="E-posta">
+            <i class="fa-regular fa-envelope" style="font-size: 1.5rem;"></i>
+        </a>
+        <a href="https://instagram.com/kaamilsaglam" target="_blank" class="social-icon instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" style="font-size: 1.5rem;"></i>
+        </a>
+        <a href="https://wa.me/905431629379" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
+        </a>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;">
+                <span class="ai-text">Kamil</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimda.html">Hakkımda</a></li>
+            <li><a href="projeler.html">Projeler</a></li>
+            <li><a href="iletisim.html" class="active">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="page-header" style="padding-bottom: 3rem;">
+            <h1>Bağlantıya <span class="ai-text">Geç</span></h1>
+            <p>Yeni bir projede birlikte çalışmak, SaaS çözümleri hakkında detaylı bilgi almak veya iş akışınızı yapay zekayla nasıl otomatize edebileceğimizi konuşmak için bana ulaşın.</p>
+        </section>
+
+        <!-- Rich Contact Layout -->
+        <section id="contact" style="padding-top: 0;">
+            <div class="contact-grid">
+                
+                <!-- Contact Info Panel -->
+                <div class="contact-info-card glass-effect">
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem;">İletişim Bilgilerim</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        Projeleriniz veya aklınızdaki sorular için aşağıdaki kanallardan herhangi biriyle bana doğrudan ulaşabilirsiniz.
+                    </p>
+                    
+                    <a href="mailto:kaamilsaglam@gmail.com" class="contact-item">
+                        <div class="icon-wrapper email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>E-posta Adresi</h4>
+                            <p>kaamilsaglam@gmail.com</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://wa.me/905431629379" target="_blank" class="contact-item">
+                        <div class="icon-wrapper whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>0543 162 93 79</p>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/kaamilsaglam" target="_blank" class="contact-item">
+                        <div class="icon-wrapper instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@kaamilsaglam</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Contact Form Section -->
+                <form class="contact-form glass-effect">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Mesaj Gönderin</h3>
+                    <div class="input-group">
+                        <input type="text" id="name" required placeholder=" ">
+                        <label for="name">İsim Soyisim</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" required placeholder=" ">
+                        <label for="email">E-posta Adresi</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" rows="5" required placeholder=" "></textarea>
+                        <label for="message">Proje veya İhtiyacınız (SaaS, Otomasyon vs.)</label>
+                    </div>
+                    <button type="submit" class="btn primary-btn glow-btn w-100">Gönder</button>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <footer style="margin-top: 0;">
+        <div class="footer-content">
+            <div class="logo">
+                <span class="ai-text">Kamil</span>
+            </div>
+            <p>&copy; 2026 Tüm Hakları Saklıdır.</p>
+            <div class="social-links">
+                <a href="mailto:kaamilsaglam@gmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope" style="font-size: 1.2rem;"></i></a>
+                <a href="https://instagram.com/kaamilsaglam" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i></a>
+                <a href="https://wa.me/905431629379" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

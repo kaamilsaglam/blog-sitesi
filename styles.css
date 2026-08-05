@@ -13,7 +13,7 @@
     --border-color: #222222;
     --border-hover: #444444;
     
-    --accent: #e5e5e5; /* Very subtle silver/white accent */
+    --accent: #e5e5e5;
     
     --font-main: 'Inter', sans-serif;
     
@@ -41,7 +41,6 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Base Styles */
 a {
     color: inherit;
     text-decoration: none;
@@ -60,14 +59,12 @@ h1, h2, h3, h4 {
     text-align: center;
 }
 
-/* Gradient Text Effect (Subtle) */
 .text-gradient {
     background: linear-gradient(180deg, #fff, #888);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-/* Interactive Spotlight Background Canvas */
 #bg-canvas {
     position: fixed;
     top: 0; left: 0;
@@ -111,15 +108,43 @@ h1, h2, h3, h4 {
     background-size: contain;
 }
 
-/* Desktop Nav */
+/* Hamburger Menu Button (Global for Desktop & Mobile) */
+.menu-btn {
+    display: block; /* Visible everywhere now */
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Dropdown Menu Overlay */
 .nav-links {
+    position: fixed;
+    top: 70px; /* Below navbar */
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 0;
+    gap: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    transform: translateY(-150%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
     list-style: none;
-    gap: 2.5rem;
+}
+
+.nav-links.active {
+    transform: translateY(0);
 }
 
 .nav-links a {
-    font-size: 0.9rem;
+    font-size: 1.2rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: var(--transition);
@@ -129,16 +154,6 @@ h1, h2, h3, h4 {
     color: var(--text-primary);
 }
 
-/* Hamburger Menu Button */
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--text-primary);
-    font-size: 1.5rem;
-    cursor: pointer;
-    z-index: 1001;
-}
 
 /* Sticky Socials */
 .sticky-socials {
@@ -262,14 +277,13 @@ section {
     background: var(--bg-card);
 }
 
-/* Grids (Why AI, Skills, Projects) */
+/* Grids */
 .grid-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
 }
 
-/* Premium Card Style */
 .premium-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -366,10 +380,78 @@ section {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
 }
 
 .read-more:hover {
     opacity: 0.8;
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 3rem;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
 }
 
 /* About Details */
@@ -565,32 +647,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-    /* Mobile Menu Implementation */
-    .menu-btn {
-        display: block; /* Show hamburger button on mobile */
-    }
-
-    .nav-links {
-        position: fixed;
-        top: 70px; /* Below navbar */
-        left: 0;
-        width: 100%;
-        background: var(--bg-main);
-        flex-direction: column;
-        align-items: center;
-        padding: 2rem 0;
-        gap: 1.5rem;
-        border-bottom: 1px solid var(--border-color);
-        transform: translateY(-150%);
-        transition: transform 0.3s ease-in-out;
-        z-index: 999;
-    }
-
-    /* When menu is active */
-    .nav-links.active {
-        transform: translateY(0);
-    }
-
     .hero-text .title {
         font-size: 2.5rem;
     }
@@ -606,7 +662,7 @@ footer {
     .sticky-socials {
         bottom: 1rem;
         right: 1rem;
-        transform: scale(0.85); /* Slightly smaller on mobile to save space */
+        transform: scale(0.85); 
         transform-origin: bottom right;
     }
 
